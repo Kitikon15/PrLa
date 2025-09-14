@@ -21,8 +21,7 @@
     <header class="bg-cover bg-center shadow-sm" style="background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20231019/pngtree-vibrant-corrugated-paper-texture-in-shades-of-red-and-yellow-image_13690479.png');">
         <div class="container mx-auto px-4 py-4 flex items-center justify-between">
             <div class="flex items-center space-x-4">
-                <img src="https://www.npru.ac.th/2019/img/Npru-logo.png"
-                    alt="NPRU Logo" class="h-20 w-auto">
+                <img src="https://www.npru.ac.th/2019/img/Npru-logo.png" alt="NPRU Logo" class="h-20 w-auto">
                 <div>
                     <h1 class="text-2xl font-bold text-black-900">มหาวิทยาลัยราชภัฏนครปฐม</h1>
                     <p class="text-2xl font-bold text-outline">Nakhon Pathom Rajabhat University</p>
@@ -48,6 +47,16 @@
 
         <main class="flex-1 p-6">
             <div class="bg-white rounded-lg shadow-lg p-6">
+                {{-- ส่วนแสดงผลการสมัครที่เพิ่มเข้ามา --}}
+                @if(session('password'))
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+                        <strong class="font-bold">สมัครสำเร็จ!</strong>
+                        <span class="block sm:inline">รหัสผ่านสำหรับเข้าสู่ระบบของคุณคือ: <strong>{{ session('password') }}</strong></span>
+                        <p class="mt-2 text-sm">กรุณาเข้าสู่ระบบด้วยหมายเลขบัตรประชาชนและรหัสผ่านที่ได้รับ</p>
+                    </div>
+                @endif
+                {{-- จบส่วนแสดงผลการสมัคร --}}
+
                 <h2 class="text-2xl font-bold text-gray-800 mb-6">ข่าวประชาสัมพันธ์</h2>
 
                 <div class="space-y-8">
@@ -58,9 +67,7 @@
                         </h3>
                         <div class="rounded-lg p-6 text-white relative overflow-hidden">
                             <div>
-                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%2069/ban%2069%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%201.png"
-                                    alt="NPRU Admission 69"
-                                    class="w-full h-auto rounded">
+                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%2069/ban%2069%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%201.png" alt="NPRU Admission 69" class="w-full h-auto rounded">
                             </div>
                         </div>
                         <div class="mt-2 text-sm text-gray-600">
@@ -71,12 +78,9 @@
                         <h3 class="text-lg font-semibold text-blue-600 mb-4">
                             <span class="underline">2. รับสมัครนักศึกษาระดับปริญญาตรี ภาคศ.พป. ปีการศึกษา 2569 (รอบที่ 1)</span>
                         </h3>
-                        <h3 class="text-lg font-semibold text-blue-600 mb-4"></h3>
                         <div class="rounded-lg p-6 text-white relative overflow-hidden">
                             <div>
-                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%2069/ban%2069%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%282%29.png"
-                                    alt="NPRU Admission 69"
-                                    class="w-full h-auto rounded">
+                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%2069/ban%2069%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%282%29.png" alt="NPRU Admission 69" class="w-full h-auto rounded">
                             </div>
                         </div>
                         <div class="mt-2 text-sm text-gray-600">
@@ -87,12 +91,9 @@
                         <h3 class="text-lg font-semibold text-blue-600 mb-4">
                             <span class="underline">3. รับสมัครนักศึกษาระดับปริญญาพิเศษศึกษา ภาคปกติ ประจำภาคเรียนที่ 2 ปีการศึกษา 2568</span>
                         </h3>
-                        <h3 class="text-lg font-semibold text-blue-600 mb-4"></h3>
                         <div class="rounded-lg p-6 text-white relative overflow-hidden">
                             <div>
-                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%20%E0%B8%9B%E0%B8%B558/%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%20%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%20ban%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%281%29.png"
-                                    alt="NPRU Admission 69"
-                                    class="w-full h-auto rounded">
+                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%20%E0%B8%9B%E0%B8%B558/%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%20%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%20ban%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%281%29.png" alt="NPRU Admission 69" class="w-full h-auto rounded">
                             </div>
                         </div>
                         <div class="mt-2 text-sm text-gray-600">
@@ -108,7 +109,5 @@
             </div>
         </main>
     </div>
-
 </body>
-
 </html>

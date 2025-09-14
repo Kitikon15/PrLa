@@ -20,95 +20,133 @@
     <header class="bg-cover bg-center shadow-sm" style="background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20231019/pngtree-vibrant-corrugated-paper-texture-in-shades-of-red-and-yellow-image_13690479.png');">
         <div class="container mx-auto px-4 py-4 flex items-center justify-between">
             <div class="flex items-center space-x-4">
-                <img src="https://www.npru.ac.th/2019/img/Npru-logo.png"
-                    alt="NPRU Logo" class="h-20 w-auto">
-                <div>
-                    <h1 class="text-2xl font-bold text-black-900">มหาวิทยาลัยราชภัฏนครปฐม</h1>
-                    <p class="text-2xl font-bold text-outline">Nakhon Pathom Rajabhat University</p>
-                </div>
+                <img src="https://www.npru.ac.th/assets/npru_logo_b.png" alt="NPRU Logo" class="h-10">
+                <a href="{{ url('/') }}" class="text-2xl font-bold text-outline">NPRU Software Engineering</a>
             </div>
-            <div class="text-4xl font-bold text-black-600">Admission</div>
+            <nav class="hidden md:flex items-center space-x-4">
+                <a href="{{ url('/') }}" class="text-sm font-semibold text-outline hover:text-gray-200">หน้าหลัก</a>
+                <a href="{{ url('/admission') }}" class="text-sm font-semibold text-outline hover:text-gray-200">ขั้นตอนการสมัคร</a>
+                <a href="{{ url('/system') }}" class="text-sm font-semibold text-outline hover:text-gray-200">ลงทะเบียน/สมัคร</a>
+                <a href="{{ url('/login') }}" class="text-sm font-semibold text-white px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700">เข้าสู่ระบบ</a>
+            </nav>
         </div>
     </header>
-    <div class="flex">
-        <aside class="w-64 bg-gray-700 min-h-screen">
-            <div class="p-4">
-                <h2 class="text-white font-bold mb-4">เมนูหลัก</h2>
-                <nav class="space-y-2">
-                    <a href="{{ url('/admission') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ถอยกลับ</a>
-                </nav>
-            </div>
-        </aside>
-        <main class="flex-1 p-8">
-            <div class="max-w-4xl mx-auto p-6 bg-white shadow-md rounded-lg">
-                <h2 class="text-orange-600 font-bold text-xl mb-4">ลงทะเบียนผู้สมัคร</h2>
-                <p class="mb-4 text-gray-700">กรุณากรอกข้อมูลที่มีเครื่องหมาย <span class="text-red-600">*</span> ให้ครบถ้วนแล้วกดปุ่มลงทะเบียน</p>
-                
-                <form class="space-y-4">
-                    <div class="flex flex-col md:flex-row md:items-center">
-                        <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="nationality">สัญชาติ <span class="text-red-600">*</span></label>
-                        <select id="nationality" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
-                            <option>ไทย</option>
-                            <option>อื่น ๆ</option>
-                        </select>
-                    </div>
+    <main class="container mx-auto p-4 flex-grow flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg shadow-lg max-w-lg w-full">
+            <h2 class="text-2xl font-bold text-center text-blue-800 mb-6">ลงทะเบียน/กรอกใบสมัครใหม่</h2>
+            <div class="space-y-4">
+                <form action="{{ route('register.store') }}" method="POST">
+                    @csrf
+                    <!-- ข้อมูลส่วนตัว -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-blue-600 border-b pb-2 mb-4">ข้อมูลส่วนตัว</h3>
 
-                    <div class="flex flex-col md:flex-row md:items-center">
-                        <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="idnumber">เลขประจำตัวประชาชน/หนังสือเดินทาง <span class="text-red-600">*</span></label>
-                        <input type="text" id="idnumber" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
-                    </div>
+                        <!-- สัญชาติ -->
+                        <div>
+                            <label for="nationality" class="block text-sm font-medium text-gray-700">สัญชาติ</label>
+                            <input type="text" id="nationality" name="nationality" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                            @error('nationality')
+                                <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                            @enderror
+                        </div>
 
-                    <div class="flex flex-col md:flex-row md:items-center">
-                        <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="title">คำนำหน้า <span class="text-red-600">*</span></label>
-                        <select id="title" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
-                            <option>-</option>
-                            <option>นาย</option>
-                            <option>นาง</option>
-                            <option>นางสาว</option>
-                        </select>
-                    </div>
+                        <!-- เลขบัตรประจำตัวประชาชน -->
+                        <div>
+                            <label for="id_number" class="block text-sm font-medium text-gray-700">เลขบัตรประจำตัวประชาชน</label>
+                            <input type="text" id="id_number" name="id_number" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                            @error('id_number')
+                                <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                            @enderror
+                        </div>
 
-                    <div class="flex flex-col md:flex-row md:items-center md:space-x-4 space-y-4 md:space-y-0">
-                        <div class="flex flex-col md:flex-row md:items-center flex-1">
-                            <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="firstname">ชื่อ <span class="text-red-600">*</span></label>
-                            <input type="text" id="firstname" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
+                        <!-- คำนำหน้าชื่อ, ชื่อ, นามสกุล -->
+                        <div class="flex space-x-4">
+                            <div class="flex-1">
+                                <label for="title" class="block text-sm font-medium text-gray-700">คำนำหน้าชื่อ</label>
+                                <select id="title" name="title" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                    <option value="">เลือก</option>
+                                    <option value="นาย">นาย</option>
+                                    <option value="นาง">นาง</option>
+                                    <option value="นางสาว">นางสาว</option>
+                                </select>
+                                @error('title')
+                                    <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            <div class="flex-1">
+                                <label for="first_name" class="block text-sm font-medium text-gray-700">ชื่อ</label>
+                                <input type="text" id="first_name" name="first_name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                                @error('first_name')
+                                    <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            <div class="flex-1">
+                                <label for="last_name" class="block text-sm font-medium text-gray-700">นามสกุล</label>
+                                <input type="text" id="last_name" name="last_name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                                @error('last_name')
+                                    <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                                @enderror
+                            </div>
                         </div>
-                        <div class="flex flex-col md:flex-row md:items-center flex-1">
-                            <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="lastname">นามสกุล <span class="text-red-600">*</span></label>
-                            <input type="text" id="lastname" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
-                        </div>
-                    </div>
-                    
-                    <div class="flex flex-col md:flex-row md:items-center md:space-x-4 space-y-4 md:space-y-0">
-                        <div class="flex flex-col md:flex-row md:items-center flex-1">
-                            <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="firstname_en">ชื่อภาษาอังกฤษ ตัวพิมพ์ใหญ่</label>
-                            <input type="text" id="firstname_en" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
-                        </div>
-                        <div class="flex flex-col md:flex-row md:items-center flex-1">
-                            <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="lastname_en">นามสกุลภาษาอังกฤษ</label>
-                            <input type="text" id="lastname_en" class="w-full md:w-2/3 border border-gray-300 rounded px-2 py-1">
-                        </div>
-                    </div>
 
-                    <div class="flex flex-col md:flex-row md:items-center">
-                        <label class="w-full md:w-1/3 font-semibold mb-2 md:mb-0" for="birthdate">วันเดือนปีเกิด <span class="text-red-600">*</span></label>
-                        <div class="flex space-x-2 w-full md:w-2/3">
-                            <select class="flex-1 border border-gray-300 rounded px-2 py-1">
-                                <option>วัน</option>
+                        <!-- ชื่อ-นามสกุล (ภาษาอังกฤษ) -->
+                        <div class="flex space-x-4">
+                            <div class="flex-1">
+                                <label for="first_name_en" class="block text-sm font-medium text-gray-700">ชื่อ (ภาษาอังกฤษ)</label>
+                                <input type="text" id="first_name_en" name="first_name_en" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                @error('first_name_en')
+                                    <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            <div class="flex-1">
+                                <label for="last_name_en" class="block text-sm font-medium text-gray-700">นามสกุล (ภาษาอังกฤษ)</label>
+                                <input type="text" id="last_name_en" name="last_name_en" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                @error('last_name_en')
+                                    <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <!-- วัน เดือน ปีเกิด -->
+                        <div class="flex space-x-2 items-end">
+                            <!-- วัน -->
+                            <select name="birth_day" required class="flex-1 border border-gray-300 rounded px-2 py-1">
+                                <option value="">วัน</option>
+                                @for ($d = 1; $d <= 31; $d++)
+                                    <option value="{{ $d }}">{{ $d }}</option>
+                                @endfor
                             </select>
-                            <select class="flex-1 border border-gray-300 rounded px-2 py-1">
-                                <option>เดือน</option>
+                            <!-- เดือน -->
+                            <select name="birth_month" required class="flex-1 border border-gray-300 rounded px-2 py-1">
+                                <option value="">เดือน</option>
+                                @for ($m = 1; $m <= 12; $m++)
+                                    <option value="{{ $m }}">{{ $m }}</option>
+                                @endfor
                             </select>
-                            <select class="flex-1 border border-gray-300 rounded px-2 py-1">
-                                <option>ปี</option>
+                            <!-- ปี -->
+                            <select name="birth_year" required class="flex-1 border border-gray-300 rounded px-2 py-1">
+                                <option value="">ปี</option>
+                                @for ($y = date('Y'); $y >= 1950; $y--)
+                                    <option value="{{ $y }}">{{ $y }}</option>
+                                @endfor
                             </select>
+                            @error('birth_day')
+                                <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                            @enderror
+                            @error('birth_month')
+                                <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                            @enderror
+                            @error('birth_year')
+                                <span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
 
+                    <!-- ปุ่ม -->
                     <div class="text-center pt-4">
-                        <a href="{{ url('/login') }}" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded">
+                        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded">
                             ลงทะเบียน
-                        </a>
+                        </button>
                     </div>
                 </form>
             </div>
